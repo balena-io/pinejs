@@ -1,4 +1,25 @@
 - commits:
+    - subject: Fix writes to untranslated resources with a different table name
+      hash: 3d3754b47f3a8ee1422f6c8dc0ec102607682f18
+      body: |
+        Translated resources set `modifyName` to the next version's table, but
+        resources without a translation definition kept their own table name.
+        When that name differed from the table the next version writes to (eg
+        because a later version sets a `Database Table Name`, or the next
+        version translates the resource with `$toResource`), inserts through the
+        older version failed with "Could not replace table entry in definition
+        for insert" and updates/deletes targeted a table that does not exist.
+        Untranslated resources now also set `modifyName` from the next version's
+        table.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+      nested: []
+  version: 25.0.16
+  title: ""
+  date: 2026-11-30T12:39:12.323Z
+- commits:
     - subject: Update dependency pinejs-client-supertest to v4
       hash: 719b4b2d6ad07e2b0ef0369064ebf68bbc48fc50
       body: |
@@ -9473,6 +9494,7 @@
 
 
 
+
                                                                 As balena-lint
                                                                 rejects `new
                                                                 Boolean()`, `new
@@ -9495,6 +9517,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -9737,6 +9760,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -10247,6 +10271,7 @@
 
 
 
+
                                                                 This also deprecates
                                                                 the legacy version
                                                               footer:
@@ -10275,6 +10300,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -10509,6 +10535,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -10953,6 +10980,7 @@
 
 
 
+
                                                                 Update
                                                                 @balena/sbvr-types
                                                                 from 3.4.18 to 3.5.0
@@ -11098,6 +11126,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -14626,6 +14655,7 @@
 
 
 
+
                                                                 As balena-lint
                                                                 rejects `new
                                                                 Boolean()`, `new
@@ -14648,6 +14678,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -14918,6 +14949,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -15484,6 +15516,7 @@
 
 
 
+
                                                                 This also deprecates
                                                                 the legacy version
                                                               footer:
@@ -15512,6 +15545,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -15774,6 +15808,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -16274,6 +16309,7 @@
 
 
 
+
                                                                 Update
                                                                 @balena/sbvr-types
                                                                 from 3.4.18 to 3.5.0
@@ -16419,6 +16455,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
