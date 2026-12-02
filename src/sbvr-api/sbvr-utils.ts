@@ -272,9 +272,7 @@ const prettifyConstraintError = (
 						);
 					break;
 				case 'postgres': {
-					const resourceName = resolveSynonym(request);
-					const abstractSqlModel = getFinalAbstractSqlModel(request);
-					const table = abstractSqlModel.tables[resourceName];
+					const table = getFinalTable(request);
 					keyMatches = new RegExp('"' + table.name + '_(.*?)_key"').exec(
 						err.message,
 					);
@@ -330,9 +328,7 @@ const prettifyConstraintError = (
 						);
 					break;
 				case 'postgres': {
-					const resourceName = resolveSynonym(request);
-					const abstractSqlModel = getFinalAbstractSqlModel(request);
-					const tableName = abstractSqlModel.tables[resourceName].name;
+					const tableName = getFinalTable(request).name;
 					keyMatches = new RegExp(
 						'"' +
 							tableName +
@@ -361,9 +357,7 @@ const prettifyConstraintError = (
 		}
 
 		if (err instanceof db.CheckConstraintError) {
-			const resourceName = resolveSynonym(request);
-			const abstractSqlModel = getFinalAbstractSqlModel(request);
-			const table = abstractSqlModel.tables[resourceName];
+			const table = getFinalTable(request);
 			if (table.checks) {
 				switch (db.engine) {
 					case 'postgres':
@@ -435,6 +429,9 @@ const bindsForAffectedIds = (
 		uriParser.ODataRequest,
 		| 'vocabulary'
 		| 'abstractSqlModel'
+		| 'translateVersions'
+		| 'finalAbstractSqlModel'
+		| 'finalResourceName'
 		| 'method'
 		| 'resourceName'
 		| 'affectedIds'
@@ -444,8 +441,8 @@ const bindsForAffectedIds = (
 		return {};
 	}
 
-	const tableName =
-		getAbstractSqlModel(request).tables[resolveSynonym(request)].name;
+	// The rules are those of the final model, so use its table name
+	const tableName = getFinalTable(request).name;
 
 	// If we're deleting the affected IDs then we can't narrow our rule to
 	// those IDs that are now missing
@@ -481,6 +478,10 @@ const validateModel = async (
 		| 'modifiedFields'
 		| 'method'
 		| 'vocabulary'
+		| 'abstractSqlModel'
+		| 'translateVersions'
+		| 'finalAbstractSqlModel'
+		| 'finalResourceName'
 		| 'resourceName'
 		| 'affectedIds'
 	>,
@@ -1161,18 +1162,27 @@ const getFinalAbstractSqlModel = (
 		models[request.translateVersions.at(-1)!].abstractSql);
 };
 
-const getIdField = (
+/**
+ * The request's resource table in the final abstract sql model, after any `$toResource` renames of the
+ * versions it was translated through
+ */
+const getFinalTable = (
 	request: Pick<
 		uriParser.ODataRequest,
 		| 'translateVersions'
 		| 'finalAbstractSqlModel'
+		| 'finalResourceName'
 		| 'abstractSqlModel'
 		| 'resourceName'
 		| 'vocabulary'
 	>,
 ) =>
-	// TODO: Should resolveSynonym also be using the finalAbstractSqlModel?
-	getFinalAbstractSqlModel(request).tables[resolveSynonym(request)].idField;
+	getFinalAbstractSqlModel(request).tables[
+		request.finalResourceName ?? resolveSynonym(request)
+	];
+
+const getIdField = (request: Parameters<typeof getFinalTable>[0]) =>
+	getFinalTable(request).idField;
 
 export const getAffectedIds = async <Vocab extends string>(
 	args: HookArgs<Vocab> & {
@@ -1370,6 +1380,11 @@ const runODataRequest = (req: Express.Request, vocabulary: string) => {
 					}
 
 					$request.hooks = [];
+					// The resource's name in the model of the version being processed. We track it through the
+					// renames rather than resolve the renamed `$request.resourceName` again, since that resolves it
+					// with the requested version's model, whose synonyms can map it to a different resource, eg
+					// when an older version has a synonym for one resource that is the name of another in a newer one
+					let versionResourceName: string | undefined;
 					for (const version of versions) {
 						// We get the hooks list between each `runHooks` so that any resource renames will be used
 						// when getting hooks for later versions
@@ -1391,14 +1406,16 @@ const runODataRequest = (req: Express.Request, vocabulary: string) => {
 							request: $request,
 							tx: req.tx,
 						});
-						const { resourceRenames } = models[version];
-						if (resourceRenames) {
-							const resourceRename = resourceRenames[resolveSynonym($request)];
-							if (resourceRename) {
-								$request.resourceName = sqlNameToODataName(resourceRename);
-							}
+						// Resolve the name after the first version's hooks, which can change the request's model
+						versionResourceName ??= resolveSynonym($request);
+						const resourceRename =
+							models[version].resourceRenames?.[versionResourceName];
+						if (resourceRename) {
+							versionResourceName = resourceRename;
+							$request.resourceName = sqlNameToODataName(resourceRename);
 						}
 					}
+					$request.finalResourceName = versionResourceName;
 					const translatedRequest = uriParser.translateUri($request);
 					return compileRequest(translatedRequest);
 				} catch (err: any) {
