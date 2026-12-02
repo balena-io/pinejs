@@ -398,6 +398,131 @@ describe('04 native translation tests', function () {
 		});
 	});
 
+	// `campus` is renamed to `faculty` after v3, and `faculty` is also a v3 synonym of `campus`, so the
+	// renamed resource must not be resolved with the v3 model's synonyms, which map it back to `campus`
+	describe('translate a v3 resource renamed to a v3 synonym of it', () => {
+		let campus: AnyObject;
+		before(async () => {
+			({ body: campus } = await pineTest
+				.post({
+					apiPrefix: 'university/',
+					resource: 'faculty',
+					body: {
+						name: faker.word.words(3),
+					},
+				})
+				.expect(201));
+		});
+
+		it('should create a /v3 campus', async () => {
+			const { body: campusCreated } = await pineTest
+				.post({
+					apiPrefix: 'v3/',
+					resource: 'campus',
+					body: {
+						name: faker.word.words(3),
+					},
+				})
+				.expect(201);
+
+			const { body: vLatestFaculty } = await pineTest
+				.get({
+					apiPrefix: 'university/',
+					resource: 'faculty',
+					id: campusCreated.id,
+				})
+				.expect(200);
+			expect(vLatestFaculty).to.deep.equal(campusCreated);
+		});
+
+		it('should patch a /v3 campus', async () => {
+			const name = faker.word.words(3);
+			await pineTest
+				.patch({
+					apiPrefix: 'v3/',
+					resource: 'campus',
+					id: campus.id,
+					body: { name },
+				})
+				.expect(200);
+
+			const { body: vLatestFaculty } = await pineTest
+				.get({
+					apiPrefix: 'university/',
+					resource: 'faculty',
+					id: campus.id,
+				})
+				.expect(200);
+			assertExists(vLatestFaculty);
+			expect(vLatestFaculty.name).to.equal(name);
+			campus.name = name;
+		});
+
+		it('should return the unique constraint error for a duplicate /v3 campus', async () => {
+			const { body } = await pineTest
+				.post({
+					apiPrefix: 'v3/',
+					resource: 'campus',
+					body: {
+						name: campus.name,
+					},
+				})
+				.expect(409);
+			expect(body).to.equal('"name" must be unique.');
+		});
+
+		it('should return the foreign key constraint error for deleting a referenced /v3 campus', async () => {
+			const { body: student } = await pineTest
+				.post({
+					apiPrefix: 'university/',
+					resource: 'student',
+					body: {
+						matrix_number: faker.number.int({ min: 100000, max: 2 ** 31 }),
+						name: faker.person.firstName(),
+						last_name: faker.person.lastName(),
+						studies_at__faculty: campus.id,
+					},
+				})
+				.expect(201);
+
+			const { body } = await pineTest
+				.delete({
+					apiPrefix: 'v3/',
+					resource: 'campus',
+					id: campus.id,
+				})
+				.expect(409);
+			expect(body).to.equal('Data is referenced by student.');
+
+			await pineTest
+				.delete({
+					apiPrefix: 'university/',
+					resource: 'student',
+					id: student.id,
+				})
+				.expect(200);
+		});
+
+		it('should delete a /v3 campus', async () => {
+			await pineTest
+				.delete({
+					apiPrefix: 'v3/',
+					resource: 'campus',
+					id: campus.id,
+				})
+				.expect(200);
+
+			const { body: vLatestFaculty } = await pineTest
+				.get({
+					apiPrefix: 'university/',
+					resource: 'faculty',
+					id: campus.id,
+				})
+				.expect(200);
+			expect(vLatestFaculty).to.be.undefined;
+		});
+	});
+
 	// `student is member of faculty` has no translation definition, and its
 	// table is named "faculty membership" on the latest model but
 	// "student-is member of-faculty" on v5 and v4, so writes through those

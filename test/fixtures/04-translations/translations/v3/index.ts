@@ -17,6 +17,10 @@ v3AbstractSqlModel.tables['student'].fields.push({
 
 v3AbstractSqlModel.relationships['version'] = { v3: {} };
 
+// A synonym that is the name `campus` is renamed to in the later versions, as when an older model
+// gives a resource the name that a newer model uses for it (eg with a `Term Form`)
+v3AbstractSqlModel.synonyms['faculty'] = 'campus';
+
 export const v3Translations: ConfigLoader.Model['translations'] = {
 	campus: {
 		$toResource: 'faculty',
