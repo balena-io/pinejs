@@ -21,5 +21,5 @@ declare module 'memoizee/weak.js' {
 		f: F,
 		options?: MemoizeWeakOptions<F>,
 	): F & Memoize.Memoized<F>;
-	export = memoizeWeak;
+	export default memoizeWeak;
 }
