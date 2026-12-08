@@ -76,15 +76,17 @@ const getOrCreatePermission = async (
 	permissionName: string,
 ) => {
 	try {
-		return (await authApiTx.getOrCreate({
-			resource: 'permission',
-			id: { name: permissionName },
-			body: {},
-			options: {
-				$select: 'id',
-				returnResource: false,
-			},
-		}))!.id;
+		return (
+			await authApiTx.getOrCreate({
+				resource: 'permission',
+				id: { name: permissionName },
+				body: {},
+				options: {
+					$select: 'id',
+					returnResource: false,
+				},
+			})
+		).id;
 	} catch (e: any) {
 		e.message = `Could not create or find permission "${permissionName}": ${e.message}`;
 		throw e;
@@ -122,19 +124,21 @@ export const setup = (app: Express.Application) => {
 				await Promise.all(
 					users.map(async (user) => {
 						try {
-							const userID = (await authApiTx.getOrCreate({
-								resource: 'user',
-								id: {
-									username: user.username,
-								},
-								body: {
-									password: user.password,
-								},
-								options: {
-									$select: 'id',
-									returnResource: false,
-								},
-							}))!.id;
+							const userID = (
+								await authApiTx.getOrCreate({
+									resource: 'user',
+									id: {
+										username: user.username,
+									},
+									body: {
+										password: user.password,
+									},
+									options: {
+										$select: 'id',
+										returnResource: false,
+									},
+								})
+							).id;
 							if (user.permissions != null) {
 								await Promise.all(
 									user.permissions.map(async (permissionName) => {
