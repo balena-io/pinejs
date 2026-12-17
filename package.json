@@ -1,6 +1,6 @@
 {
   "name": "@balena/pinejs",
-  "version": "25.0.26",
+  "version": "25.0.27",
   "main": "out/server-glue/module.js",
   "type": "module",
   "repository": "git@github.com:balena-io/pinejs.git",
@@ -148,6 +148,6 @@
     "recursive": true
   },
   "versionist": {
-    "publishedAt": "2026-12-17T17:11:28.762Z"
+    "publishedAt": "2026-12-17T23:19:49.324Z"
   }
 }
