@@ -26,7 +26,7 @@ services:
       - "43680:9000"
       - "43697:9001"
   minio-client:
-    image: pgsty/mc:RELEASE.2026-12-07T07-00-00Z@sha256:a06865b0188e26e91e710f38ade6025c71de209a90035607822f1518f949e6b9
+    image: pgsty/mc:RELEASE.2026-12-16T00-00-00Z@sha256:6dbd022bd3c11bad8242646240b8fcd28f6facc1121b3616f6d0a49771f05080
     depends_on:
       - minio-server
     entrypoint: >
