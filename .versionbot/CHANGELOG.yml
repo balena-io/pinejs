@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update dependency grunt-gitinfo to v0.2.0
+      hash: c69d9dca311a9e3f0f0486c7c6ec03a8f04d16c5
+      body: |
+        Update grunt-gitinfo from 0.1.9 to 0.2.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 25.0.28
+  title: ""
+  date: 2026-12-18T00:07:32.848Z
+- commits:
     - subject: Update pgsty/mc Docker tag to RELEASE.2026-12-16T00-00-00Z
       hash: 33f55f8cce52c46ee1d20f72270058713e53a508
       body: >
@@ -9652,6 +9665,7 @@
 
 
 
+
                                                                 As balena-lint
                                                                 rejects `new
                                                                 Boolean()`, `new
@@ -9674,6 +9688,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -9928,6 +9943,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -10462,6 +10478,7 @@
 
 
 
+
                                                                 This also deprecates
                                                                 the legacy version
                                                               footer:
@@ -10490,6 +10507,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -10736,6 +10754,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -11204,6 +11223,7 @@
 
 
 
+
                                                                 Update
                                                                 @balena/sbvr-types
                                                                 from 3.4.18 to 3.5.0
@@ -11349,6 +11369,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -14901,6 +14922,7 @@
 
 
 
+
                                                                 As balena-lint
                                                                 rejects `new
                                                                 Boolean()`, `new
@@ -14923,6 +14945,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -15205,6 +15228,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -15795,6 +15819,7 @@
 
 
 
+
                                                                 This also deprecates
                                                                 the legacy version
                                                               footer:
@@ -15823,6 +15848,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -16097,6 +16123,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -16621,6 +16648,7 @@
 
 
 
+
                                                                 Update
                                                                 @balena/sbvr-types
                                                                 from 3.4.18 to 3.5.0
@@ -16766,6 +16794,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
