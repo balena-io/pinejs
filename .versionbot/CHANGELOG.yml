@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update dependency webpack to v5.114.4
+      hash: 3ec711a8bf09bcdb92898181df2fb484a98acc62
+      body: |
+        Update webpack from 5.113.0 to 5.114.4
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 25.0.34
+  title: ""
+  date: 2026-12-29T02:17:12.011Z
+- commits:
     - subject: Update dependency lint-staged to v17.7.1
       hash: 209d2a2ebfdb259482ccaf443d51b89bded914f8
       body: |
@@ -9738,6 +9751,7 @@
 
 
 
+
                                                                 As balena-lint
                                                                 rejects `new
                                                                 Boolean()`, `new
@@ -9760,6 +9774,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -10020,6 +10035,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -10566,6 +10582,7 @@
 
 
 
+
                                                                 This also deprecates
                                                                 the legacy version
                                                               footer:
@@ -10594,6 +10611,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -10846,6 +10864,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -11326,6 +11345,7 @@
 
 
 
+
                                                                 Update
                                                                 @balena/sbvr-types
                                                                 from 3.4.18 to 3.5.0
@@ -11471,6 +11491,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -15035,6 +15056,7 @@
 
 
 
+
                                                                 As balena-lint
                                                                 rejects `new
                                                                 Boolean()`, `new
@@ -15057,6 +15079,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -15345,6 +15368,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -15947,6 +15971,7 @@
 
 
 
+
                                                                 This also deprecates
                                                                 the legacy version
                                                               footer:
@@ -15975,6 +16000,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -16255,6 +16281,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
@@ -16791,6 +16818,7 @@
 
 
 
+
                                                                 Update
                                                                 @balena/sbvr-types
                                                                 from 3.4.18 to 3.5.0
@@ -16936,6 +16964,7 @@
                                                               body: >
                                                                 
                                                                 
+
 
 
 
