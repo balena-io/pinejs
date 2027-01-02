@@ -63,6 +63,10 @@ export interface ODataRequest extends ParsedODataRequest {
 	translateVersions: string[];
 	abstractSqlModel?: AbstractSQLCompiler.AbstractSqlModel;
 	finalAbstractSqlModel?: AbstractSQLCompiler.AbstractSqlModel;
+	/**
+	 * The resource's table in the `finalAbstractSqlModel`, set once the request has been translated through its versions
+	 */
+	finalResourceName?: string;
 	abstractSqlQuery?: AbstractSQLCompiler.AbstractSqlQuery | CachedSqlQuery;
 	sqlQuery?: AbstractSQLCompiler.SqlResult | AbstractSQLCompiler.SqlResult[];
 	tx?: Tx;
